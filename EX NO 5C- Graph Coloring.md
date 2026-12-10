@@ -1,6 +1,6 @@
 
 # EX 5C Graph coloring
-## DATE:
+## DATE: 10.12.26
 ## AIM:
 To write a Java program to for given constraints.
 Problem Description:
@@ -26,22 +26,91 @@ Otherwise, print "NO".
 
 
 ## Algorithm
-1. 
-2. 
-3. 
-4.  
-5.   
+1. Start the program and read the number of towers n, available channels m, and connections e.
+2. Create an adjacency list to represent the connections between the radio towers.
+3. Use Backtracking to assign a channel to each tower, trying colors from 1 to m.
+4. Check whether the selected channel is different from all adjacent towers. If valid, assign it and recursively process the next tower. Otherwise, backtrack and try another channel.
+5. If all towers receive valid channels, display YES; otherwise, display NO and stop the program.  
 
 ## Program:
 ```
 /*
 Program to implement Reverse a String
-Developed by: 
-Register Number:  
+Developed by: Sri Yaline R
+Register Number: 212224040325 
 */
+
+
+import java.util.*;
+
+public class RadioTowerChannelAssignment {
+
+    public static boolean isColorable(List<List<Integer>> graph, int[] color, int node, int m, int n) {
+
+        if (node == n) {
+            return true;
+        }
+
+        for (int c = 1; c <= m; c++) {
+
+            boolean safe = true;
+
+            for (int neighbor : graph.get(node)) {
+                if (color[neighbor] == c) {
+                    safe = false;
+                    break;
+                }
+            }
+
+            if (safe) {
+                color[node] = c;
+
+                if (isColorable(graph, color, node + 1, m, n)) {
+                    return true;
+                }
+
+                color[node] = 0;
+            }
+        }
+
+        return false;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int m = sc.nextInt();
+        int e = sc.nextInt();
+
+        List<List<Integer>> graph = new ArrayList<>();
+
+        for (int i = 0; i < n; i++)
+            graph.add(new ArrayList<>());
+
+        for (int i = 0; i < e; i++) {
+            int u = sc.nextInt();
+            int v = sc.nextInt();
+
+            graph.get(u).add(v);
+            graph.get(v).add(u);
+        }
+
+        int[] color = new int[n];
+
+        if (isColorable(graph, color, 0, m, n))
+            System.out.println("YES");
+        else
+            System.out.println("NO");
+
+        sc.close();
+    }
+}
+
 ```
 
 ## Output:
+<img width="330" height="512" alt="image" src="https://github.com/user-attachments/assets/cbe62a95-4d25-4974-a023-700fd5464611" />
 
 
 
